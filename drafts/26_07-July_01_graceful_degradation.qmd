@@ -6,10 +6,12 @@ description: "The classy way to drop support"
 categories: [software, design, sustainability]
 about:
     template: jolla
-    image: "../mediabag/images/20xx/x.png"
+    image: "../mediabag/images/2026/x.png"
+format: html
+css: ../../alt_style.css
 ---
 
-![<credit for image>](../mediabag/images/20xx/x.png)
+![<credit for image>](../mediabag/images/2026/x.png)
 
 # Is a bricked washing machine acceptable?
 
@@ -23,32 +25,68 @@ It is all frustrating, but perhaps most frustrating is the smart devices. Physic
 
 # Enter: Graceful Degradation
 
-9,000,000,000km away from the VU is a 3 month project that is at time of writing on month 40 (it is a good thing). The Mars rover ... was worked on for x years and the team hoped it would work for 3 months so that they could gather the data required of the mission, but with careful planning the robot has lived long enough to celebrate x birthdays. Not only that, but it has even [sung happy birthday to itself]() x times.
+9,000,000,000km away from the VU is a 24 month project that is at time of writing on month 172 (and that's a good thing). The Mars rover _Curiosity_ was worked on for about 7 years kicking off with instrument proposals in April 2004 [^1]and the team hoped it would work for 2 Earth years so that they could gather the data required of the mission, but with careful planning the robot has lived long enough to celebrate 7 Martian birthdays. Not only that, but it has even [sung happy birthday to itself](https://www.youtube.com/watch?v=uxVVgBAosqg) after its first Earth year on Mars.
 
-How has this robot exceeded it's expected lifespan x fold? 
-That is down to graceful degradation, the idea that without support and during the process of degrading the product will still perform, albeit at limited capacity. 
+How has this robot exceeded it's expected lifespan 7-fold? 
+That is down to **graceful degradation**, the idea that without support and during the process of decay the product will still perform, albeit at limited capacity. 
 
+A key feature of the plans were to minimise the number of moving parts, moving parts means friction and friction means degradation. As a result earlier missions opted for solar panels to power their robots, however, these were susceptible to dust storms and more easily broken. Curiosity instead uses a thermal nuclear generator capable of running for a minimum of 14 years[^2]. Thermal nuclear generators work on decaying nuclear material which of course decays over time producing less radiation and so less heat meaning the generator is itself a perfect example of graceful degradation continuing to work, just at a lesser capacity. Beyond the focus of durability there are of course back up options even for the computers, Curiosity has a whole backup computer to use. In fact all scientific instruments have options to use the alternatives to infer or get lesser quality data, but keep operating. The only categories with singular instruments are the environmental and atmospheric sensors, though they could perhaps each be remotely re-engineered to get some usable data for the other.
 
+All this consideration led to the rover performing 1,109 more command cycles than the 527 commands of the initial mission in the following 6 years[^2]. From the end of the initial mission up until Oct. 11, 2026 Curiosity travelled over 28km further[^3] (~3 times how far it moved in its first two years) and descended more than 350m. At the time of writing the rover has just under 100 published additional drilling missions[^4] that have occurred after the robots expected lifetime and it has done so with relatively little trouble. With only 3 notable issues in its 14+ year long expedition all three have used a work around, a backup computer, alternative drilling methods, and checks and loops to deal with intermittent chiselling operations. 
 
+All in all the Curiosity rover might just be a masterclass in graceful degradation!
+
+[^1]: [Mars Science Laboratory](https://www.aerospaceguide.net/mars/science_laboratory.html) 
+[^2]: [Overview of NASA Program on Development of Radioisotope Power Systems with High Specific Power](https://web.archive.org/web/20120809003144/http://pdf.aiaa.org/preview/CDReadyMIECEC06_1309/PV2006_4187.pdf)
+[^3]: [Mission Overview and Scientific Contributions from the Mars Science Laboratory Curiosity Rover After Eight Years of Surface Operations](https://pmc.ncbi.nlm.nih.gov/articles/PMC8981195/#Sec51)
+[^4]: [Mars 2020: Perseverance Rover](https://science.nasa.gov/mission/mars-2020-perseverance/)
+[^5]: [Timeline of drill holes](https://en.wikipedia.org/wiki/Timeline_of_Mars_Science_Laboratory#Timeline_of_drill_holes)
 
 # Graceful Degradation in software
 
 So, how can this principle be applied to software development? 
 
+-   Identify the core processes to focus development, planning, and update efforts on, this is the ethos of graceful degradation. Anything that is not a core feature can be shut down to allow operations to continue when the system is broken or stressed. Think about turning down the graphics when your game is lagging.
+
 -   With the mess of dependencies that projects can end up as today it is an idea to try to rely on fewer external libraries and aim to keep to well supported/funded ones. 
 
 -   Avoid calls to websites or online services where possible, you never know when they will stop existing.
+
+-   Make sure to include timeout when making calls to remote servers.
 
 -   Keep track of the exact version of the language and libraries you use, the discussion in how to name and organise large libraries is almost as heated as Wikipedia edits.
 
 -   Try to segment your work such that it isn't too interlocked, a part can break and other sections still run fine.
 
+-   Provide alternative methods for users with older devices. It isn't always your project that is left behind the times. Some websites have [polyfills](https://developer.mozilla.org/en-US/docs/Glossary/Polyfill) to allow users with older browsers or slow connections to have full(er) functionality.
 
+-   Opt for slowing down over crashing when your software is overwhelmed with requests, queue processes for later.
+
+-   Provide context with error messages, users will at least know what isn't working and why as opposed to assuming the software as a whole is not working.
+
+-   Test your software where some features are broken, what might a user experience and how could they overcome it?
+
+-   Just like the graceful degradation of the Curiosity rover, avoid too many moving parts. Anything that moves means it can stop moving and that is a problem.
+
+
+Graceful degradation is common in any well coded software or system. Webshops that just load a placeholder or alt text instead of images when inundated with visitors, games that allow you to turn off all the high level graphics to allow older systems to play them, xxx. These are all real world examples where the developer of a service or software has taken time to think about not only the design of the code, but thinking about its use, its daily life and what the experience might be for others. While graceful degradataion doesn't always have to be a consideration for your code, it is a good thought excercise for where the weaknesses in your design lie. Picking apart your code and decision processes will open you up to a more robust future of software and a new front on the dunning kruger line. 
 
 
 # TL;DR, conclusion
 
-
+Leaving a project to die doesn't mean an instant end, plan ahead and you can eek out life for years. 
+Try to identify points where your software will most likely break in the future and provide back up methods or additional planning to ensure that the core functionality is the last part to break. Where possible avoid relying on third party services or libraries as these can change, break, or also become abandoned. 
 
 
 # Links used as reference & further reading
+https://www.linkedin.com/pulse/graceful-degradation-software-development-ensuring-smooth-chacko-lp09c/ 
+https://www.netrosystems.com/blogs/graceful_degradation_software_system_failures
+https://developer.mozilla.org/en-US/docs/Glossary/Graceful_degradation
+https://developer.mozilla.org/en-US/docs/Glossary/Polyfill
+https://softwareengineering.stackexchange.com/questions/110944/what-is-graceful-deg
+https://www.geeksforgeeks.org/system-design/graceful-degradation-in-distributed-systems/
+https://milanjovanovic.tech/blog/graceful-degradation-fallback-pattern-dotnet
+https://docs.cloud.google.com/architecture/framework/reliability/graceful-degradation
+https://emergent.sh/glossary/graceful-degradation
+https://robotsguide.com/robots/curiosity
+[Track Curiosity live](https://science.nasa.gov/mission/msl-curiosity/location-map/)

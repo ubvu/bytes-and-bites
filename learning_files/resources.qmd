@@ -54,6 +54,8 @@ ___________________
 
 [SSI Training hub](https://www.software.ac.uk/training/training-hub) - The Software Sustainability Institute in the UK has a selection of trainings in their training hub covering different topics, levels, and programming languages.
 
+[THE LINUX FOUNDATION](https://training.linuxfoundation.org/resources/) - The Linux Foundation has a selection of free courses covering all sorts of computing topics including a large selection of micro courses.
+
 
 #### Paid coding course sites
 
@@ -228,15 +230,45 @@ _______
 #### General
 _______
 
+##### Courses
+
+[Efficient computing in Julia](https://carpentries-incubator.github.io/efficient-computing-in-julia/) - A work in progress course made by the eScience center in collaboration with the Carpentries incubator. The course is intended for those already expereienced in programming wanting to learn how to use Julia to speed up their work.
+
+[JuliaAcademy](https://juliaacademy.com/) is a collection of free courses to learn julia for all different reasons with many different approaches.
+
+
 ##### Articles & Guides
 
 [Official julialang learning list](https://julialang.org/learning/) - A diverse collection of learning materials and methods in one easy to check list!
 
 [JuliaTutorial.jl](https://kathesch.github.io/JuliaTutorial.jl/dev/) is a quickstart guide for the Julia language. 
 
-[JuliaAcademy](https://juliaacademy.com/) is a collection of free courses to learn julia for all different reasons with many different approaches.
-
 
 ##### Books
 
 [Julia for Optimisation and Learning](https://juliateachingctu.github.io/Julia-for-Optimization-and-Learning/stable/) is a web book based on a course taught at the [Czech Technical University](https://www.cvut.cz/en/) in Prague.
+
+
+### Rust
+
+![Rust logo](../images/programming-logos/rust-logo.png){width=200}
+
+#### General
+_______
+
+##### Courses
+
+[The Android Comprehensive Rust Course](https://google.github.io/comprehensive-rust/) - 
+
+[rustfinity](https://www.rustfinity.com/) - An interactive in browser course for Rust going from the introduction to intermediate skills as well as daily puzzles. 
+
+[Tour of Rust](https://tourofrust.com/index.html) - A multi-lingual interactive course with in-browser coding that is short enough to complete in a day!
+
+##### Books
+
+[Rust-Lang Book](https://rust-book.cs.brown.edu/) - Sometimes known as "the book" is the official book for learning Rust. This version includes some level of interaction via quizzes, note taking, and visualisations.
+
+
+###### Assignments
+
+[100 Exercises To Learn Rust](https://rust-exercises.com/100-exercises/) - Exactly as the name says, 100 familiar programming exercises in Rust of increasing difficulty. Work through them all to build familiarity with the language.
